@@ -1,0 +1,393 @@
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes certificatesSectionIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes certificateCardIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes certificateIconGlow {
+  0% {
+    box-shadow: 0 10px 22px rgba(56, 189, 248, 0.55);
+    transform: translateY(0);
+  }
+  50% {
+    box-shadow: 0 14px 30px rgba(56, 189, 248, 0.9);
+    transform: translateY(-2px);
+  }
+  100% {
+    box-shadow: 0 10px 22px rgba(56, 189, 248, 0.55);
+    transform: translateY(0);
+  }
+}
+
+@keyframes addBtnPulseCert {
+  0% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 14px 28px rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    transform: translateY(-1px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(56, 189, 248, 0.7);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 14px 28px rgba(59, 130, 246, 0.5);
+  }
+}
+
+@keyframes emptyStateInCert {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.certificates-section {
+  margin-top: 20px;
+  padding: 0 22px 22px;
+  animation: certificatesSectionIn 0.42s cubic-bezier(0.21, 0.8, 0.24, 1) both;
+}
+
+.certificates-banner {
+  margin-bottom: 12px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.section-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.section-header-icon {
+  font-size: 20px;
+  color: #38bdf8;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.6));
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.section-header h2:hover .section-header-icon {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.9));
+}
+
+.add-btn {
+  border: none;
+  outline: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  color: #f9fafb;
+  box-shadow: 0 14px 28px rgba(59, 130, 246, 0.5);
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease, background-position 0.2s ease;
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+  animation: addBtnPulseCert 3.6s ease-in-out infinite;
+}
+
+.add-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  background-position: 100% 50%;
+}
+
+.add-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.certificate-card {
+  border-radius: 16px;
+  background: radial-gradient(circle at top left, #020617, #020617);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.9);
+  padding: 12px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  animation: certificateCardIn 0.36s ease-out both;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.certificate-card:nth-child(1) { animation-delay: 0.04s; }
+.certificate-card:nth-child(2) { animation-delay: 0.08s; }
+.certificate-card:nth-child(3) { animation-delay: 0.12s; }
+.certificate-card:nth-child(4) { animation-delay: 0.16s; }
+
+.certificate-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 1);
+  border-color: rgba(56, 189, 248, 0.75);
+}
+
+.certificate-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.certificate-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #38bdf8, #0f766e);
+  color: #0f172a;
+  box-shadow: 0 10px 22px rgba(56, 189, 248, 0.55);
+  flex-shrink: 0;
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.certificate-card:hover .certificate-icon {
+  animation: certificateIconGlow 1.3s ease-in-out;
+}
+
+.certificate-icon svg {
+  font-size: 18px;
+}
+
+.certificate-header h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.certificate-details {
+  font-size: 13px;
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.certificate-details p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.detail-label {
+  font-weight: 500;
+  color: #e5e7eb;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.detail-icon-inline {
+  font-size: 13px;
+  color: #38bdf8;
+}
+
+.card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.card-actions button {
+  border-radius: 999px;
+  border: none;
+  outline: none;
+  padding: 5px 10px;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.card-actions button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.9);
+}
+
+.edit-btn {
+  background: rgba(59, 130, 246, 0.14);
+  color: #bfdbfe;
+  border: 1px solid rgba(59, 130, 246, 0.7);
+}
+
+.edit-btn:hover {
+  background: rgba(59, 130, 246, 0.24);
+}
+
+.delete-btn {
+  background: rgba(248, 113, 113, 0.14);
+  color: #fecaca;
+  border: 1px solid rgba(248, 113, 113, 0.7);
+}
+
+.delete-btn:hover {
+  background: rgba(248, 113, 113, 0.24);
+}
+
+.empty-state {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px dashed rgba(148, 163, 184, 0.6);
+  background: rgba(15, 23, 42, 0.9);
+  color: #9ca3af;
+  font-size: 13px;
+  text-align: center;
+  animation: emptyStateInCert 0.35s ease-out both;
+}
+
+@media (max-width: 1024px) {
+  .certificates-section {
+    padding: 0 16px 20px;
+  }
+
+  .certificates-grid {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .certificates-section {
+    padding: 0 12px 18px;
+    margin-top: 16px;
+  }
+
+  .certificates-section .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .certificates-section .section-header h2 {
+    font-size: 17px;
+  }
+
+  .certificates-grid {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+  }
+
+  .certificate-card {
+    border-radius: 15px;
+    padding: 10px 10px 9px;
+  }
+
+  .certificate-header h3 {
+    font-size: 14px;
+  }
+
+  .certificate-details {
+    font-size: 12px;
+  }
+
+  .preview-stat-label {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .certificates-section {
+    padding: 0 8px 16px;
+    margin-top: 12px;
+  }
+
+  .certificates-section .section-header h2 {
+    font-size: 16px;
+  }
+
+  .add-btn {
+    width: 100%;
+    justify-content: center;
+    font-size: 12px;
+    padding: 7px 12px;
+  }
+
+  .certificates-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .certificate-card {
+    border-radius: 14px;
+    padding: 10px 9px 8px;
+  }
+
+  .certificate-header {
+    gap: 8px;
+  }
+
+  .certificate-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .certificate-header h3 {
+    font-size: 13px;
+  }
+
+  .certificate-details {
+    font-size: 11.5px;
+  }
+
+  .card-actions {
+    gap: 5px;
+  }
+
+  .card-actions button {
+    flex: 1 1 auto;
+    justify-content: center;
+    font-size: 10.5px;
+    padding: 4px 8px;
+  }
+}

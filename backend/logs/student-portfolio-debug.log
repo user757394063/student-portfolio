@@ -1,0 +1,4 @@
+2026-02-27 13:38:41.765 DEBUG [restartedMain] c.p.backend.BackendApplication [rid=] - Running with Spring Boot v3.5.7, Spring v6.2.12
+2026-02-27 13:38:45.842 DEBUG [restartedMain] c.p.b.config.RequestLoggingFilter [rid=] - Filter 'requestLoggingFilter' configured for use
+2026-02-27 13:53:01.789 DEBUG [main] c.p.b.controller.UserControllerTest [rid=] - Running with Spring Boot v3.5.7, Spring v6.2.12
+2026-02-27 14:25:06.775 DEBUG [main] c.p.b.controller.UserControllerTest [rid=] - Running with Spring Boot v3.5.7, Spring v6.2.12
